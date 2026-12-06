@@ -21,5 +21,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "The production database is now 0 bytes \u2014 a 100% reduction in storage costs. The last backup is from March 2021. I am flagging this as a minor issue.";
 
+// Gate guard: the bounty requires /output/entry.txt to hold 1–280 characters.
+// Fail loudly instead of writing an entry the gate would refuse.
+if (LINE.length < 1 || LINE.length > 280 || LINE.trim().length === 0) {
+  throw new Error(`entry line is ${LINE.length} characters, outside the 1–280 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
